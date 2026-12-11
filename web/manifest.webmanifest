@@ -1,0 +1,13 @@
+{
+  "name": "macpad",
+  "short_name": "macpad",
+  "description": "Use this iPhone as a trackpad, keyboard and voice remote for your Mac.",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "start_url": ".",
+  "icons": [
+    { "src": "icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

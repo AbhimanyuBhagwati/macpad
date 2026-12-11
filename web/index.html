@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="macpad">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<title>macpad</title>
+</head>
+<body>
+
+<header class="bar">
+  <span id="status" class="status" data-state="connecting">
+    <i class="dot"></i><span id="statusText">Connecting…</span>
+  </span>
+  <span id="hint" class="hint"></span>
+  <button class="icon" id="openSettings" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5Zm7.4-2.1a7.6 7.6 0 0 0 0-2.8l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-2.4-1.4L14.3 3H9.7l-.4 2.3a7.6 7.6 0 0 0-2.4 1.4l-2.3-1-2 3.4 2 1.5a7.6 7.6 0 0 0 0 2.8l-2 1.5 2 3.4 2.3-1a7.6 7.6 0 0 0 2.4 1.4l.4 2.3h4.6l.4-2.3a7.6 7.6 0 0 0 2.4-1.4l2.3 1 2-3.4Z"/></svg>
+  </button>
+</header>
+
+<main id="pad" class="pad">
+  <div class="padHint">
+    <strong>Trackpad</strong>
+    <span>1 finger move · tap click · 2 fingers scroll · pinch zoom · 3–4 fingers gestures</span>
+  </div>
+  <div id="flash" class="flash"></div>
+</main>
+
+<section class="keys">
+  <div class="row">
+    <button class="key" data-key="escape">esc</button>
+    <button class="key" data-key="tab">⇥</button>
+    <button class="key wide" data-key="delete">⌫</button>
+    <button class="key wide" data-key="return">⏎</button>
+  </div>
+  <div class="row">
+    <button class="key mod" data-mod="control">⌃</button>
+    <button class="key mod" data-mod="option">⌥</button>
+    <button class="key mod" data-mod="command">⌘</button>
+    <button class="key mod" data-mod="shift">⇧</button>
+    <button class="key" data-key="left">◀</button>
+    <button class="key" data-key="up">▲</button>
+    <button class="key" data-key="down">▼</button>
+    <button class="key" data-key="right">▶</button>
+  </div>
+</section>
+
+<nav class="dock">
+  <button class="action" id="openKeyboard">
+    <span class="glyph">⌨︎</span><span>Keyboard</span>
+  </button>
+  <button class="action" id="openVoice">
+    <span class="glyph">🎙</span><span>Voice</span>
+  </button>
+  <button class="action" id="dragLock" aria-pressed="false">
+    <span class="glyph">✥</span><span>Drag</span>
+  </button>
+</nav>
+
+<!-- Keyboard -->
+<div class="sheet" id="keyboardSheet" hidden>
+  <div class="sheetBar">
+    <button class="link" data-close>Done</button>
+    <strong>Keyboard</strong>
+    <button class="link" id="toggleLive" aria-pressed="true">Live</button>
+  </div>
+  <p class="note">Type to send keystrokes straight to your Mac. For voice, tap
+    <b>🎙</b> on the iOS keyboard and just talk.</p>
+  <textarea id="composer" rows="3" autocapitalize="sentences" autocomplete="off"
+    autocorrect="on" spellcheck="true" placeholder="Type or dictate…"></textarea>
+  <div class="sheetActions">
+    <button class="ghost" id="composerSend">Send</button>
+    <button class="primary" id="composerSendReturn">Send + ⏎</button>
+  </div>
+</div>
+
+<!-- Voice -->
+<div class="sheet" id="voiceSheet" hidden>
+  <div class="sheetBar">
+    <button class="link" data-close>Done</button>
+    <strong>Voice control</strong>
+    <button class="link" id="toggleAutorun" aria-pressed="true">Auto</button>
+  </div>
+  <p class="note">Tap the box, press <b>🎙</b> on the keyboard and speak a command.
+    With <b>Auto</b> on it runs as soon as you stop talking.</p>
+  <textarea id="voicebox" rows="2" autocapitalize="none" autocomplete="off"
+    autocorrect="off" spellcheck="false" placeholder="“scroll down a bit”"></textarea>
+  <div class="sheetActions">
+    <button class="ghost" id="voiceClear">Clear</button>
+    <button class="primary" id="voiceRun">Run</button>
+  </div>
+  <div class="chips" id="voiceExamples">
+    <button>scroll down</button><button>click</button><button>copy</button>
+    <button>paste</button><button>new tab</button><button>switch app</button>
+    <button>mission control</button><button>spotlight</button>
+    <button>type hello there</button><button>open Safari</button>
+    <button>press enter</button><button>zoom in</button>
+  </div>
+  <ul class="log" id="voiceLog"></ul>
+</div>
+
+<!-- Settings -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBar">
+    <button class="link" data-close>Done</button>
+    <strong>Settings</strong>
+    <button class="link" id="resetSettings">Reset</button>
+  </div>
+  <label class="field">
+    <span>Tracking speed <b id="sensValue">1.0</b></span>
+    <input type="range" id="sens" min="0.3" max="2.6" step="0.1" value="1">
+  </label>
+  <label class="field">
+    <span>Acceleration <b id="accelValue">1.0</b></span>
+    <input type="range" id="accel" min="0" max="1.5" step="0.1" value="1">
+  </label>
+  <label class="field">
+    <span>Scroll speed <b id="scrollValue">1.0</b></span>
+    <input type="range" id="scrollSpeed" min="0.3" max="2.5" step="0.1" value="1">
+  </label>
+  <label class="switch">
+    <span>Natural scrolling</span>
+    <input type="checkbox" id="natural" checked>
+  </label>
+  <label class="switch">
+    <span>Tap to click</span>
+    <input type="checkbox" id="tapToClick" checked>
+  </label>
+  <label class="switch">
+    <span>Two-finger tap = right click</span>
+    <input type="checkbox" id="twoFingerRight" checked>
+  </label>
+  <label class="switch">
+    <span>Keep screen awake</span>
+    <input type="checkbox" id="awake" checked>
+  </label>
+  <p class="note" id="about"></p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
